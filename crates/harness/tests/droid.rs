@@ -175,7 +175,7 @@ async fn droid_plan_approval_matrix_and_markdown_order() {
             } else {
                 match access {
                     AccessMode::Supervised => "proceed_once",
-                    AccessMode::AutoAcceptEdits => "proceed_auto_run_medium",
+                    AccessMode::AutoAcceptEdits | AccessMode::Auto => "proceed_auto_run_medium",
                     AccessMode::FullAccess => "proceed_auto_run_high",
                 }
             };
@@ -189,7 +189,7 @@ async fn droid_plan_approval_matrix_and_markdown_order() {
                 settings["params"]["autonomyLevel"],
                 match access {
                     AccessMode::Supervised => "off",
-                    AccessMode::AutoAcceptEdits => "medium",
+                    AccessMode::AutoAcceptEdits | AccessMode::Auto => "medium",
                     AccessMode::FullAccess => "high",
                 }
             );
@@ -417,6 +417,7 @@ async fn droid_title_run_is_isolated_and_tool_free() {
         command: "must-not-run".into(),
         args: vec![],
         env: Default::default(),
+        http: None,
     };
     req.mcp = Some(mcp.clone());
     req.extra_mcp = vec![mcp];

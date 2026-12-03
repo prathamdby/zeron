@@ -116,7 +116,7 @@ pub(super) fn access(request: &zeron_proto::RunRequest) -> AccessMode {
 pub(super) fn autonomy(access: AccessMode) -> &'static str {
     match access {
         AccessMode::Supervised => "off",
-        AccessMode::AutoAcceptEdits => "medium",
+        AccessMode::AutoAcceptEdits | AccessMode::Auto => "medium",
         AccessMode::FullAccess => "high",
     }
 }
@@ -125,7 +125,7 @@ pub(super) fn autonomy(access: AccessMode) -> &'static str {
 pub(super) fn proceed(access: AccessMode) -> &'static str {
     match access {
         AccessMode::Supervised => "proceed_once",
-        AccessMode::AutoAcceptEdits => "proceed_auto_run_medium",
+        AccessMode::AutoAcceptEdits | AccessMode::Auto => "proceed_auto_run_medium",
         AccessMode::FullAccess => "proceed_auto_run_high",
     }
 }
@@ -214,6 +214,7 @@ pub(super) fn questions(params: &Value) -> Vec<UserInputQuestion> {
             let index = q["index"].as_u64()?;
             let text = q["question"].as_str()?;
             Some(UserInputQuestion {
+                note: None,
                 id: index.to_string(),
                 header: string(q, "topic").into(),
                 question: text.into(),
